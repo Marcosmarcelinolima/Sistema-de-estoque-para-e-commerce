@@ -106,13 +106,6 @@ GROUP BY
     d.sg_uf
 ORDER BY valor_total_gasto DESC;
 
-CREATE NONCLUSTERED INDEX IX_item_pedido_pedido_produto
-ON estoque.item_pedido (cd_pedido, cd_produto)
-INCLUDE (qt_item);
-
--- Otimiza a ligação entre pedidos e itens, permitindo consultar os produtos vendidos.
-
-
 -- 2. FATURAMENTO POR CLIENTE E REGIÃO
 
 CREATE NONCLUSTERED INDEX IX_pedido_cliente_status
