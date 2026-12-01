@@ -225,6 +225,9 @@ INCLUDE (qt_item, vl_unitario);
 4. CÁLCULO DE MARGEM DE LUCRO E MARKUP
 =====================================================================
 
+Pergunta de negócio:
+"Considerando o preço de venda atual e o custo médio cobrado pelos fornecedores, qual é o lucro bruto e a margem de lucro de um determinado produto do e-commerce, e qual markup deve ser aplicado para cobrir as despesas variáveis, as despesas fixas e o lucro desejado?"
+
 Objetivo:
 Permitir consultar a margem de lucro de um produto com base no preço
 de venda e no custo médio informado pelos fornecedores, além de
