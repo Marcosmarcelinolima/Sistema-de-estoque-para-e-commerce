@@ -1,3 +1,13 @@
+## Integrantes e Divisão de Tarefas
+
+| Integrante | Etapa | Responsabilidade |
+| :--- | :--- | :--- |
+| Rafaella B. | Parte 1 | Modelagem |
+| Simei Mondardo | Parte 2 | DML e DDL |
+| Gabriel Bada | Parte 3 | Dicionário de Dados |
+| Marcos Marcelino Lima | Parte 4 | Objetos de Banco e Índices |
+| Lucas Cardoso | Partes 5 e 6 | CRUD e Relatório |
+
 ##  Regras de négocio
 
 ## Como Executar o CRUD?
