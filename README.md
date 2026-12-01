@@ -54,13 +54,13 @@ Como o `smallint` vai até 32767, os limites de `tinyint` (0–255) ficam garant
 
 | Consulta | Índice |
 |---|---|
-| Q1 produtos por categoria | `ix_produto_cd_categoria` |
-| Q2 estoque baixo | `ix_estoque_qt_estoque` |
-| Q3 gasto por cliente | `ix_pedido_cd_cliente` |
-| Q4 mais vendidos | `ix_item_pedido_cd_produto` |
-| Q5 pedidos por período/status | `ix_pedido_dt_pedido` |
-| Q6 produtos de um fornecedor | `ix_produto_fornecedor_cd_fornecedor` |
-| Q7 histórico de movimentação | `ix_movimentacao_produto_dt` |
+| Q1 produtos por categoria | `IX_produto_categoria` |
+| Q2 estoque baixo | `IX_estoque_qt_estoque` |
+| Q3 gasto por cliente | `IX_pedido_cliente_status` |
+| Q4 mais vendidos | `IX_item_pedido_produto_pedido` |
+| Q5 pedidos por período/status | `IX_pedido_status_data` |
+| Q6 produtos de um fornecedor | `IX_produto_fornecedor_cd_fornecedor` |
+| Q7 histórico de movimentação | `IX_movimentacao_produto_dt` |
 
 Além das PKs (índice clusterizado automático) e dos `UNIQUE`.
 
