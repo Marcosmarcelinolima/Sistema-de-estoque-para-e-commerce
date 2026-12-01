@@ -57,6 +57,13 @@ LEFT JOIN (
     ON p.cd_produto = v.cd_produto
 ORDER BY saldo_projetado ASC;
 
+-- 1. PROJEÇÃO DE ESTOQUE COM BASE NO HISTÓRICO DE VENDAS
+
+CREATE NONCLUSTERED INDEX IX_pedido_status_data
+ON estoque.pedido (tp_status, dt_pedido)
+INCLUDE (cd_pedido);
+
+-- Facilita a busca de pedidos pagos dentro do período informado.
 
 /*
 =====================================================================
@@ -98,6 +105,21 @@ GROUP BY
     d.nm_cidade,
     d.sg_uf
 ORDER BY valor_total_gasto DESC;
+
+CREATE NONCLUSTERED INDEX IX_item_pedido_pedido_produto
+ON estoque.item_pedido (cd_pedido, cd_produto)
+INCLUDE (qt_item);
+
+-- Otimiza a ligação entre pedidos e itens, permitindo consultar os produtos vendidos.
+
+
+-- 2. FATURAMENTO POR CLIENTE E REGIÃO
+
+CREATE NONCLUSTERED INDEX IX_pedido_cliente_status
+ON estoque.pedido (cd_cliente, tp_status)
+INCLUDE (cd_pedido);
+
+-- Facilita a consulta dos pedidos pagos agrupados por cliente.
 
 
 /*
@@ -189,6 +211,14 @@ SELECT
 FROM participacao
 ORDER BY valor_total_vendido DESC;
 
+-- 3. ANÁLISE DE PRODUTOS POR CURVA ABC
+
+CREATE NONCLUSTERED INDEX IX_item_pedido_produto_pedido
+ON estoque.item_pedido (cd_produto, cd_pedido)
+INCLUDE (qt_item, vl_unitario);
+
+-- Facilita a consulta das vendas por produto e o cálculo do faturamento.
+
 
 /*
 =====================================================================
@@ -264,6 +294,14 @@ GO
 SELECT *
 FROM estoque.fn_margem_markup(2, 10, 20, 40);
 GO
+
+-- 4. CÁLCULO DE MARGEM DE LUCRO E MARKUP
+
+CREATE NONCLUSTERED INDEX IX_produto_fornecedor_produto
+ON estoque.produto_fornecedor (cd_produto)
+INCLUDE (vl_custo);
+
+-- Agiliza a busca dos custos dos fornecedores de cada produto.
 
 
 /*
@@ -385,9 +423,15 @@ EXEC estoque.sp_analisar_reposicao
     @p_data_inicio = '2025-01-01',
     @p_data_fim = '2025-12-31';
 
+-- 5. ANÁLISE DE NECESSIDADE DE REPOSIÇÃO
+
+CREATE NONCLUSTERED INDEX IX_movimentacao_data_produto_deposito
+ON estoque.movimentacao_estoque (dt_movimentacao, cd_produto, cd_deposito)
+INCLUDE (tp_movimentacao, qt_movimentada);
+
+-- Facilita a consulta das movimentações realizadas dentro do período informado.
+
 /*
-
-
 =====================================================================
 6. Análise de faturamento por categoria de produtos - Função
 =====================================================================
@@ -468,6 +512,20 @@ FROM estoque.fn_faturamento_categoria(
 )
 ORDER BY faturamento_total DESC;
 
+-- 6. FATURAMENTO POR CATEGORIA DE PRODUTOS
+
+CREATE NONCLUSTERED INDEX IX_produto_categoria
+ON estoque.produto (cd_categoria, cd_produto);
+
+-- Agiliza a busca dos produtos vinculados a cada categoria.
+
+
+CREATE NONCLUSTERED INDEX IX_item_pedido_produto
+ON estoque.item_pedido (cd_produto, cd_pedido)
+INCLUDE (qt_item, vl_unitario);
+
+-- Facilita a consulta dos itens vendidos por produto e o cálculo do faturamento por categoria.
+
 
 /*
 =====================================================================
@@ -536,7 +594,14 @@ BEGIN
 END;
 GO
 
+-- TRIGGER: BLOQUEIO DE VENDA DE PRODUTOS INATIVOS OU COM ESTOQUE INSUFICIENTE
 
+CREATE NONCLUSTERED INDEX IX_estoque_produto_deposito
+ON estoque.estoque (cd_produto, cd_deposito)
+INCLUDE (qt_estoque, qt_minima);
+
+-- Agiliza a localização do estoque do produto no depósito para validar a quantidade disponível.
+    
 /*
 =====================================================================
 TESTES DA TRIGGER
